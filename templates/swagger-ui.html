@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Data Extraction Service API Docs</title>
+    <link rel="stylesheet" href="https://unpkg.com/swagger-ui-dist@5/swagger-ui.css">
+    <style>
+        body {
+            margin: 0;
+            background: linear-gradient(180deg, #f5f9f7 0%, #eef3ff 100%);
+            font-family: "Trebuchet MS", "Lucida Sans Unicode", sans-serif;
+        }
+        header {
+            padding: 24px 28px 12px;
+            color: #1f2a44;
+        }
+        h1 {
+            margin: 0 0 8px;
+            font-size: 2rem;
+        }
+        p {
+            margin: 0;
+            color: #4f5d75;
+        }
+        #swagger-ui {
+            margin: 0 auto 32px;
+            max-width: 1200px;
+            background: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 24px 60px rgba(31, 42, 68, 0.12);
+            overflow: hidden;
+        }
+        .fallback {
+            padding: 0 28px 24px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Data Extraction Service</h1>
+        <p>Interactive Swagger UI backed by the live OpenAPI schema at <code>{{ schema_url }}</code>.</p>
+    </header>
+    <div id="swagger-ui"></div>
+    <div class="fallback">
+        <p>If the CDN is blocked, the raw schema is still available at <a href="{{ schema_url }}">{{ schema_url }}</a>.</p>
+    </div>
+    <script src="https://unpkg.com/swagger-ui-dist@5/swagger-ui-bundle.js"></script>
+    <script src="https://unpkg.com/swagger-ui-dist@5/swagger-ui-standalone-preset.js"></script>
+    <script>
+        window.onload = function () {
+            window.ui = SwaggerUIBundle({
+                url: "{{ schema_url }}",
+                dom_id: "#swagger-ui",
+                deepLinking: true,
+                presets: [
+                    SwaggerUIBundle.presets.apis,
+                    SwaggerUIStandalonePreset
+                ],
+                layout: "BaseLayout"
+            });
+        };
+    </script>
+</body>
+</html>
